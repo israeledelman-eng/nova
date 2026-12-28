@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="-zMnYcjtie1XdP0PpK-gm8zAYLISbChuU5gzivaDEAM" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="נובה" />
+  <meta name="theme-color" content="#070914" />
+  <title>נובה עם ג׳ימיני — עוזר אישי קולי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #060812;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: rgba(226, 232, 240, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Ambient Lock Screen Wallpaper */
+    .wallpaper {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.32), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(168, 85, 247, 0.34), transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.28), transparent 50%),
+        linear-gradient(165deg, #070b1d 0%, #0b1026 48%, #070812 100%);
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+
+    .wallpaper.assistant-active {
+      filter: blur(18px) brightness(0.62);
+      transform: scale(1.06);
+    }
+
+    /* Siri-style glowing screen edge border when assistant is active */
+    .edge-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 25;
+      box-shadow:
+        inset 0 0 28px rgba(56, 189, 248, 0.55),
+        inset 0 0 60px rgba(168, 85, 247, 0.42),
+        inset 0 0 90px rgba(236, 72, 153, 0.28);
+    }
+
+    .edge-glow.active {
+      opacity: 1;
+      animation: edgePulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes edgePulse {
+      0% {
+        box-shadow:
+          inset 0 0 24px rgba(56, 189, 248, 0.5),
+          inset 0 0 54px rgba(168, 85, 247, 0.38),
+          inset 0 0 80px rgba(236, 72, 153, 0.22);
+      }
+      100% {
+        box-shadow:
+          inset 0 0 36px rgba(236, 72, 153, 0.52),
+          inset 0 0 70px rgba(56, 189, 248, 0.44),
+          inset 0 0 110px rgba(168, 85, 247, 0.36);
+      }
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    /* Hold Progress Ring */
+    .hold-ring-wrap {
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 40;
+    }
+
+    .hold-ring-wrap.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Subtle floating hint on lock screen */
+    @keyframes breathe {
+      0%, 100% { opacity: 0.72; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .breathe {
+      animation: breathe 2.6s ease-in-out infinite;
+    }
+
+    /* Scrollable areas inside cards */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Gemini-style slide-out chats sidebar (RTL right side) */
+    .sidebar-panel {
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar-panel.open {
+      transform: translateX(0);
+    }
+
+    /* Animated Gemini-inspired gradient badge */
+    @keyframes geminiSpinGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.45)); transform: scale(1) rotate(0deg); }
+      50% { filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.85)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.65)); transform: scale(1.1) rotate(8deg); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .gemini-spark {
+      animation: geminiSpinGlow 3.2s ease-in-out infinite;
+    }
+
+    .gemini-text {
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #38bdf8);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 4.5s ease infinite;
+    }
+
+    .gemini-pill {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.16), rgba(236, 72, 153, 0.12));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <div id="wallpaper" class="wallpaper"></div>
+
+  <!-- NEW YEAR EVENT BANNER: Nova x Mailim (auto-hides after 2027-01-02T23:59:59+02:00) -->
+  <div id="eventBanner" class="hidden fixed top-0 left-0 right-0 z-[45] bg-gradient-to-l from-indigo-900/95 via-purple-900/95 to-fuchsia-900/95 border-b border-white/15 backdrop-blur-md px-3 py-1.5 text-[11px] sm:text-xs text-white shadow-lg">
+    <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 font-semibold whitespace-nowrap">
+        <span>🎉</span>
+        <span>אירוע שנה חדשה: <span class="text-sky-300">נובה</span> × <span class="text-pink-300">מיילים</span></span>
+      </div>
+      <div id="eventCountdown" class="tabular-nums font-mono bg-black/35 px-2.5 py-0.5 rounded-full border border-white/15 text-[11px] tracking-wide" dir="ltr">
+        --d : --h : --m : --s
+      </div>
+      <a href="https://israeledelman-eng.github.io/mailim/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1 rounded-full bg-gradient-to-tr from-sky-400 to-purple-500 hover:opacity-90 font-semibold text-white transition">
+        פתח מיילים ←
+      </a>
+    </div>
+  </div>
+  <div id="edgeGlow" class="edge-glow"></div>
+
+  <!-- Hold Progress Indicator (follows touch/mouse point on lock screen) -->
+  <div id="holdRingWrap" class="hold-ring-wrap">
+    <svg width="96" height="96" viewBox="0 0 96 96">
+      <defs>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#ec4899" />
+        </linearGradient>
+      </defs>
+      <circle cx="48" cy="48" r="38" fill="rgba(7,11,29,0.45)" stroke="rgba(255,255,255,0.2)" stroke-width="5" />
+      <circle id="holdRingProgress" cx="48" cy="48" r="38" fill="none" stroke="url(#ringGrad)" stroke-width="5" stroke-linecap="round"
+        stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90 48 48)" />
+    </svg>
+  </div>
+
+  <!-- LOCK SCREEN VIEW -->
+  <main id="lockScreen" class="relative z-10 h-full w-full flex flex-col justify-between items-center px-6 pt-8 pb-8 touch-none">
+    <!-- Top Status + Guide Button -->
+    <header class="w-full max-w-md flex items-center justify-between text-xs text-slate-200/85">
+      <div class="gemini-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full">
+        <svg class="gemini-spark w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gemGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+          <path d="M12 2C12.7 7.4 16.6 11.3 22 12C16.6 12.7 12.7 16.6 12 22C11.3 16.6 7.4 12.7 2 12C7.4 11.3 11.3 7.4 12 2Z" fill="url(#gemGradTop)" />
+        </svg>
+        <span class="font-semibold text-white">נובה</span>
+        <span class="text-white/45 text-[10px]">×</span>
+        <span class="gemini-text font-bold tracking-tight">Gemini</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="openSavedBtnLock" type="button" class="glass-pill px-3 py-1.5 rounded-full text-xs font-medium hover:bg-white/15 active:scale-95 transition">
+          תזכורות (<span id="reminderCountLock">0</span>)
+        </button>
+        <button id="openGuideBtnLock" type="button" class="glass-pill px-3 py-1.5 rounded-full text-xs font-medium hover:bg-white/15 active:scale-95 transition">
+          איך מגדירים?
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Clock & Date -->
+    <section class="flex flex-col items-center text-center pointer-events-none select-none my-auto">
+      <div class="text-xs font-medium tracking-wide text-slate-200/80 mb-2 flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span id="lockDate">טוען תאריך...</span>
+      </div>
+      <div id="lockTime" class="text-[clamp(4rem,16vw,6.2rem)] font-light tracking-tight leading-none text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)] tabular-nums">
+        00:00
+      </div>
+      <div class="mt-5 gemini-pill px-7 py-4 rounded-3xl flex flex-col items-center gap-1.5 shadow-[0_0_40px_rgba(168,85,247,0.32)]">
+        <div class="flex items-center gap-3">
+          <svg class="gemini-spark w-10 h-10 sm:w-12 sm:h-12 shrink-0" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="gemGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#c084fc" />
+                <stop offset="100%" stop-color="#f472b6" />
+              </linearGradient>
+            </defs>
+            <path d="M12 1.2C12.9 7.5 16.5 11.1 22.8 12C16.5 12.9 12.9 16.5 12 22.8C11.1 16.5 7.5 12.9 1.2 12C7.5 11.1 11.1 7.5 12 1.2Z" fill="url(#gemGradHero)" />
+          </svg>
+          <span class="text-2xl sm:text-4xl font-bold text-white tracking-tight">נובה</span>
+          <span class="text-xl sm:text-3xl font-light text-white/50">×</span>
+          <span class="gemini-text text-2xl sm:text-4xl font-extrabold tracking-tight">Gemini</span>
+        </div>
+        <span class="text-[11px] sm:text-xs text-slate-200/80 tracking-wide">
+          עוזרת אישית חכמה בעברית • פותח על ידי תומר אדלמן
+        </span>
+      </div>
+
+      <!-- Active Timer Preview on Lock Screen -->
+      <div id="lockTimerBanner" class="hidden mt-5 glass-pill px-4 py-2 rounded-full flex items-center gap-2.5 text-sm font-medium text-sky-200">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+        <span>טיימר פעיל:</span>
+        <span id="lockTimerValue" class="tabular-nums font-semibold">00:00</span>
+      </div>
+
+      <div id="holdHintText" class="mt-10 breathe glass-pill px-5 py-2.5 rounded-full text-sm text-white/95 shadow-lg">
+        לחץ והחזק על המסך למשך 1.5 שניות לפתיחת העוזר
+      </div>
+      <p class="mt-2.5 text-xs text-slate-300/75">
+        או לחץ על הכפתור למטה לפתיחה מיידית
+      </p>
+    </section>
+
+    <!-- Bottom Quick Controls -->
+    <footer class="w-full max-w-md flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between px-2">
+        <button id="lockHoldQuickBtn" type="button" class="w-12 h-12 rounded-full glass-pill flex items-center justify-center text-white hover:bg-white/20 active:scale-95 transition" aria-label="פתיחת הערות ותזכורות">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </button>
+
+        <button id="launchNowBtn" type="button" class="relative w-16 h-16 rounded-full p-[2px] bg-gradient-to-tr from-sky-400 via-purple-500 to-pink-500 shadow-[0_0_28px_rgba(168,85,247,0.55)] hover:scale-105 active:scale-95 transition" aria-label="הפעל את נובה">
+          <span class="w-full h-full rounded-full bg-slate-950/75 backdrop-blur flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </span>
+        </button>
+
+        <button id="lockVoiceToggleBtn" type="button" class="w-12 h-12 rounded-full glass-pill flex items-center justify-center text-white hover:bg-white/20 active:scale-95 transition" aria-label="הפעלה או השתקה של הקראה קולית">
+          <svg id="lockVoiceIconOn" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="lockVoiceIconOff" class="w-5 h-5 hidden opacity-65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="w-32 h-1.5 rounded-full bg-white/35"></div>
+    </footer>
+  </main>
+
+  <!-- ASSISTANT OVERLAY -->
+  <section id="assistantOverlay" class="fixed inset-0 z-30 hidden flex-col items-center justify-between px-4 sm:px-6 pt-5 pb-6 bg-slate-950/35">
+    <!-- Top Bar -->
+    <header class="w-full max-w-md flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <button id="toggleSidebarBtn" type="button" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 active:scale-95 transition" title="שיחות" aria-label="פתח רשימת שיחות">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+          </svg>
+        </button>
+        <button id="closeAssistantBtn" type="button" class="glass-pill px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 hover:bg-white/20 active:scale-95 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>מסך הנעילה</span>
+      </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="assistantSavedBtn" type="button" class="glass-pill px-3 py-2 rounded-full text-xs font-medium hover:bg-white/20 active:scale-95 transition">
+          שמורים (<span id="reminderCountAssistant">0</span>)
+        </button>
+        <button id="assistantSettingsBtn" type="button" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 active:scale-95 transition relative" title="הגדרות Gemini AI" aria-label="הגדרות Gemini AI">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span id="aiStatusDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
+        <button id="assistantVoiceToggleBtn" type="button" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 active:scale-95 transition" title="הקראה קולית">
+          <svg id="assistantVoiceIconOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="assistantVoiceIconOff" class="w-4 h-4 hidden opacity-65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conversation & Response Card -->
+    <div class="w-full max-w-md flex-1 flex flex-col justify-end my-4 min-h-0">
+      <div id="timerCard" class="hidden mb-3 glass-card rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2 2"></path>
+              <path d="M9 2h6"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-slate-300/80">טיימר</div>
+            <div id="timerCardDisplay" class="text-xl font-semibold tabular-nums">00:00</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="timerPauseBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium transition">השהה</button>
+          <button id="timerStopBtn" type="button" class="px-3 py-1.5 rounded-full bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 text-xs font-medium transition">בטל</button>
+        </div>
+      </div>
+
+      <div id="chatLog" class="custom-scroll overflow-y-auto max-h-[34vh] space-y-2.5 px-1 pb-1">
+        <!-- Messages rendered dynamically -->
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div id="quickChips" class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button type="button" data-cmd="מה השעה?" class="chip shrink-0 glass-pill px-3.5 py-1.5 rounded-full text-xs hover:bg-white/20 transition">מה השעה?</button>
+        <button type="button" data-cmd="טיימר ל-30 שניות" class="chip shrink-0 glass-pill px-3.5 py-1.5 rounded-full text-xs hover:bg-white/20 transition">טיימר 30 שנ׳</button>
+        <button type="button" data-cmd="תזכיר לי לשתות מים" class="chip shrink-0 glass-pill px-3.5 py-1.5 rounded-full text-xs hover:bg-white/20 transition">תזכורת לשתות מים</button>
+        <button type="button" data-cmd="כמה זה 145 כפול 8" class="chip shrink-0 glass-pill px-3.5 py-1.5 rounded-full text-xs hover:bg-white/20 transition">145 × 8</button>
+        <button type="button" data-cmd="ספר בדיחה" class="chip shrink-0 glass-pill px-3.5 py-1.5 rounded-full text-xs hover:bg-white/20 transition">ספר בדיחה</button>
+        <button type="button" data-cmd="זרוק מטבע" class="chip shrink-0 glass-pill px-3.5 py-1.5 rounded-full text-xs hover:bg-white/20 transition">זרוק מטבע</button>
+      </div>
+    </div>
+
+    <!-- Glowing Siri Orb + Status + Text Input -->
+    <div class="w-full max-w-md flex flex-col items-center gap-3">
+      <div id="statusLabel" class="text-sm font-medium text-sky-100/95 min-h-[20px]">אני מקשיבה...</div>
+
+      <button id="orbButton" type="button" class="relative w-28 h-28 rounded-full flex items-center justify-center focus:outline-none active:scale-95 transition" aria-label="לחץ לדיבור">
+        <canvas id="orbCanvas" width="240" height="240" class="w-28 h-28 pointer-events-none"></canvas>
+      </button>
+
+      <form id="textCmdForm" class="w-full flex items-center gap-2 glass-pill rounded-full px-3 py-1.5">
+        <input id="textCmdInput" type="text" placeholder="כתוב פקודה או לחץ על הכדור לדיבור..." class="flex-1 bg-transparent border-0 outline-none text-sm text-white placeholder:text-slate-300/65 px-2 py-1" autocomplete="off" />
+        <button type="submit" class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-400 to-purple-500 flex items-center justify-center shrink-0 hover:opacity-90 active:scale-95 transition" aria-label="שלח פקודה">
+          <svg class="w-4 h-4 text-white rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SAVED REMINDERS & NOTES MODAL -->
+  <div id="savedModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-semibold">תזכורות ופתקים</h2>
+        <button id="closeSavedModal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+      </div>
+      <div class="flex gap-2 mb-3">
+        <input id="newReminderInput" type="text" placeholder="הוסף תזכורת חדשה..." class="flex-1 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-sm outline-none text-white placeholder:text-slate-300/60" />
+        <button id="addReminderBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500/80 hover:bg-sky-500 text-sm font-medium transition">הוסף</button>
+      </div>
+      <div id="remindersList" class="custom-scroll overflow-y-auto space-y-2 flex-1 pr-0.5"></div>
+    </div>
+  </div>
+
+  <!-- PHONE SETUP GUIDE MODAL -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 max-h-[84vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-semibold">איך מפעילים מהר בטלפון?</h2>
+        <button id="closeGuideModal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="flex gap-2 mb-3">
+        <button id="tabIphone" type="button" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-white/20 text-white transition">iPhone (אייפון)</button>
+        <button id="tabAndroid" type="button" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Android (אנדרואיד)</button>
+      </div>
+
+      <div id="guideIphone" class="custom-scroll overflow-y-auto space-y-3 text-sm text-slate-200 leading-relaxed">
+        <p class="text-xs text-amber-200/95 bg-amber-500/15 border border-amber-400/25 rounded-xl p-3">
+          באייפון אפל לא מאפשרת לאפליקציות צד שלישי להחליף לחיצה ארוכה על מסך הנעילה הריק (שמורה לעריכת רקע). כך תפעיל את נובה בלחיצה אחת או הקשה:
+        </p>
+        <div class="bg-white/5 rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-white">1. שמירה כאפליקציה במסך הבית</div>
+          <p class="text-xs text-slate-300">פתח את הדף ב-Safari, לחץ על כפתור השיתוף ובחר ״הוסף למסך הבית״.</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-white">2. הפעלה ממסך הנעילה / כפתור צד</div>
+          <p class="text-xs text-slate-300">באפליקציית ״קיצורים״ צור קיצור עם פעולת ״פתח כתובת URL״ והצמד אותו כווידג׳ט במסך הנעילה, במרכז הבקרה, או לכפתור הפעולה (iPhone 15 Pro ומעלה).</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-white">3. הקשה כפולה בגב המכשיר</div>
+          <p class="text-xs text-slate-300">הגדרות ← נגישות ← מגע ← הקשה אחורית ← הקשה כפולה ← בחר את הקיצור שיצרת.</p>
+        </div>
+      </div>
+
+      <div id="guideAndroid" class="hidden custom-scroll overflow-y-auto space-y-3 text-sm text-slate-200 leading-relaxed">
+        <p class="text-xs text-amber-200/95 bg-amber-500/15 border border-amber-400/25 rounded-xl p-3">
+          באנדרואיד לחיצה ארוכה על שטח ריק במסך הנעילה מיועדת לעריכת טפט. אפשר להגדיר פתיחה מיידית בדרכים האלה:
+        </p>
+        <div class="bg-white/5 rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-white">1. התקנה כאפליקציה</div>
+          <p class="text-xs text-slate-300">פתח ב-Chrome, לחץ על שלוש הנקודות ובחר ״הוסף למסך הבית״ או ״התקן אפליקציה״.</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-white">2. קיצור דרך במסך הנעילה</div>
+          <p class="text-xs text-slate-300">הגדרות ← מסך נעילה ← קיצורי דרך (Shortcuts), והוסף את האפליקציה או Chrome לפינה השמאלית/ימנית.</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-white">3. גישה ישירה מהמקש / מגירה</div>
+          <p class="text-xs text-slate-300">כדי להחליף את העוזר של לחיצה ארוכה על כפתור ההפעלה, נדרשת אפליקציית Android מובנית (APK) שמוגדרת כעוזר ברירת מחדל.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHATS SIDEBAR (Gemini-style) -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs"></div>
+  <aside id="chatsSidebar" class="sidebar-panel fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[82vw] glass-card border-l border-white/15 bg-slate-950/92 flex flex-col p-4 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <svg class="gemini-spark w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gemGradSide" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+          <path d="M12 2C12.7 7.4 16.6 11.3 22 12C16.6 12.7 12.7 16.6 12 22C11.3 16.6 7.4 12.7 2 12C7.4 11.3 11.3 7.4 12 2Z" fill="url(#gemGradSide)" />
+        </svg>
+        <span class="text-sm font-semibold text-white">נובה</span>
+        <span class="text-white/40 text-xs">×</span>
+        <span class="gemini-text text-sm font-bold tracking-tight">Gemini</span>
+      </div>
+      <button id="closeSidebarBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition" aria-label="סגור תפריט שיחות">✕</button>
+    </div>
+
+    <button id="newChatBtn" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/15 text-sm font-medium text-white transition active:scale-[0.98] mb-3">
+      <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+      <span>שיחה חדשה</span>
+    </button>
+
+    <div class="space-y-1 mb-4 pb-3 border-b border-white/10">
+      <button id="sidebarRemindersBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 transition">
+        <svg class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>תזכורות שמורות</span>
+      </button>
+      <button id="sidebarAiSettingsBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 transition">
+        <svg class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>הגדרות Gemini AI</span>
+      </button>
+    </div>
+
+    <div class="mb-2">
+      <input id="chatSearchInput" type="text" placeholder="חפש שיחה..." class="w-full rounded-xl bg-white/8 border border-white/12 px-3 py-1.5 text-xs text-white placeholder:text-slate-400 outline-none focus:border-sky-400/50" />
+    </div>
+
+    <div class="text-[11px] font-medium text-slate-400 px-1 mb-2">כל השיחות</div>
+    <div id="conversationsList" class="custom-scroll overflow-y-auto flex-1 space-y-1 pr-0.5"></div>
+  </aside>
+
+  <!-- GEMINI AI SETTINGS MODAL -->
+  <div id="aiSettingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 max-h-[86vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-semibold">חיבור ל-Gemini AI</h2>
+        <button id="closeAiSettingsModal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div id="aiStatusBanner" class="text-xs rounded-xl px-3 py-2 mb-3 bg-amber-500/15 border border-amber-400/30 text-amber-100">
+        מצב מקומי — הדבק מפתח Gemini API כדי שנובה תענה בחוכמה ובטבעיות לכל שאלה.
+      </div>
+
+      <div class="custom-scroll overflow-y-auto space-y-3 text-sm">
+        <div>
+          <label for="geminiKeyInput" class="block text-xs text-slate-300 mb-1">מפתח Gemini API (נשמר רק בדפדפן שלך)</label>
+          <div class="flex gap-2">
+            <input id="geminiKeyInput" type="password" dir="ltr" placeholder="הדבק כאן את מפתח ה-API" class="flex-1 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs text-white outline-none placeholder:text-slate-400" autocomplete="off" />
+            <button id="toggleKeyVisibilityBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs transition">הצג</button>
+          </div>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5 text-[11px] text-sky-300 hover:underline">
+            אין לך מפתח? צור מפתח חינמי ב-Google AI Studio ←
+          </a>
+        </div>
+
+        <div>
+          <label for="geminiModelSelect" class="block text-xs text-slate-300 mb-1">מודל</label>
+          <select id="geminiModelSelect" class="w-full rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white outline-none">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (מומלץ — מהיר וחכם)</option>
+            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (ישן)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="geminiPersonaInput" class="block text-xs text-slate-300 mb-1">הוראות התנהגות לנובה (שליטת מפתח)</label>
+          <textarea id="geminiPersonaInput" rows="3" class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs text-white outline-none resize-none leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="saveAiSettingsBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-tr from-sky-500 to-purple-500 hover:opacity-90 text-xs font-semibold text-white transition">שמור והפעל</button>
+          <button id="clearAiKeyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-xs font-medium text-rose-200 transition">נקה מפתח</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 glass-pill px-4 py-2 rounded-full text-xs font-medium text-white shadow-xl"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY_REMINDERS = "nova_assistant_reminders_v1";
+      const STORAGE_KEY_VOICE = "nova_assistant_voice_v1";
+      const STORAGE_KEY_GEMINI_KEY = "nova_gemini_api_key_v1";
+      const STORAGE_KEY_GEMINI_MODEL = "nova_gemini_model_v1";
+      const STORAGE_KEY_GEMINI_PERSONA = "nova_gemini_persona_v1";
+      const STORAGE_KEY_CHATS = "nova_conversations_v1";
+      const DEFAULT_PERSONA = "את נובה עם ג׳ימיני, עוזרת אישית קולית בעברית שפותחה על ידי תומר אדלמן (המפתח של נובה ושל נובה מייל / מיילים). דברי בטבעיות, בקצרה (1–3 משפטים) ובגובה העיניים כמו בן אדם אמיתי — בלי טקסטים רובוטיים ובלי לחזור על משפטים. את מבוססת על Gemini ונאמנה ל-Gemini.";
+      const HOLD_DURATION_MS = 1400;
+      const RING_CIRCUMFERENCE = 238.76;
+
+      // Safe localStorage helpers
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+
+      // State
+      const state = {
+        assistantOpen: false,
+        orbMode: "idle", // idle | listening | thinking | speaking
+        voiceEnabled: loadJSON(STORAGE_KEY_VOICE, true),
+        reminders: loadJSON(STORAGE_KEY_REMINDERS, []),
+        messages: [],
+        aiHistory: [],
+        conversations: loadJSON(STORAGE_KEY_CHATS, []),
+        activeChatId: null,
+        geminiApiKey: loadJSON(STORAGE_KEY_GEMINI_KEY, ""),
+        geminiModel: (function(){ const m = loadJSON(STORAGE_KEY_GEMINI_MODEL, "gemini-3.5-flash-lite"); return (!m || m === "gemini-2.5-flash" || m === "gemini-2.0-flash") ? "gemini-3.5-flash-lite" : m; })(),
+        geminiPersona: loadJSON(STORAGE_KEY_GEMINI_PERSONA, DEFAULT_PERSONA),
+        timerTotalSec: 0,
+        timerRemainingSec: 0,
+        timerPaused: false,
+        timerInterval: null,
+        recognition: null,
+        isListening: false,
+        holdTimer: null,
+        holdRaf: null,
+        holdStartTime: 0,
+        holdActive: false
+      };
+
+      // DOM Elements
+      const wallpaper = document.getElementById("wallpaper");
+      const edgeGlow = document.getElementById("edgeGlow");
+      const lockScreen = document.getElementById("lockScreen");
+      const lockTime = document.getElementById("lockTime");
+      const lockDate = document.getElementById("lockDate");
+      const lockTimerBanner = document.getElementById("lockTimerBanner");
+      const lockTimerValue = document.getElementById("lockTimerValue");
+      const holdRingWrap = document.getElementById("holdRingWrap");
+      const holdRingProgress = document.getElementById("holdRingProgress");
+      const launchNowBtn = document.getElementById("launchNowBtn");
+      const lockHoldQuickBtn = document.getElementById("lockHoldQuickBtn");
+      const openSavedBtnLock = document.getElementById("openSavedBtnLock");
+      const openGuideBtnLock = document.getElementById("openGuideBtnLock");
+      const lockVoiceToggleBtn = document.getElementById("lockVoiceToggleBtn");
+      const lockVoiceIconOn = document.getElementById("lockVoiceIconOn");
+      const lockVoiceIconOff = document.getElementById("lockVoiceIconOff");
+
+      const assistantOverlay = document.getElementById("assistantOverlay");
+      const closeAssistantBtn = document.getElementById("closeAssistantBtn");
+      const assistantSavedBtn = document.getElementById("assistantSavedBtn");
+      const assistantVoiceToggleBtn = document.getElementById("assistantVoiceToggleBtn");
+      const assistantVoiceIconOn = document.getElementById("assistantVoiceIconOn");
+      const assistantVoiceIconOff = document.getElementById("assistantVoiceIconOff");
+      const chatLog = document.getElementById("chatLog");
+      const statusLabel = document.getElementById("statusLabel");
+      const orbButton = document.getElementById("orbButton");
+      const orbCanvas = document.getElementById("orbCanvas");
+      const textCmdForm = document.getElementById("textCmdForm");
+      const textCmdInput = document.getElementById("textCmdInput");
+
+      const timerCard = document.getElementById("timerCard");
+      const timerCardDisplay = document.getElementById("timerCardDisplay");
+      const timerPauseBtn = document.getElementById("timerPauseBtn");
+      const timerStopBtn = document.getElementById("timerStopBtn");
+
+      const savedModal = document.getElementById("savedModal");
+      const closeSavedModal = document.getElementById("closeSavedModal");
+      const newReminderInput = document.getElementById("newReminderInput");
+      const addReminderBtn = document.getElementById("addReminderBtn");
+      const remindersList = document.getElementById("remindersList");
+      const reminderCountLock = document.getElementById("reminderCountLock");
+      const reminderCountAssistant = document.getElementById("reminderCountAssistant");
+
+      const guideModal = document.getElementById("guideModal");
+      const closeGuideModal = document.getElementById("closeGuideModal");
+      const tabIphone = document.getElementById("tabIphone");
+      const tabAndroid = document.getElementById("tabAndroid");
+      const guideIphone = document.getElementById("guideIphone");
+      const guideAndroid = document.getElementById("guideAndroid");
+      const toastEl = document.getElementById("toast");
+
+      // Toast helper
+      let toastTimeout = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("opacity-0");
+        toastEl.classList.add("opacity-100");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove("opacity-100");
+          toastEl.classList.add("opacity-0");
+        }, 2300);
+      }
+
+      // Clock
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        lockTime.textContent = `${hh}:${mm}`;
+        try {
+          lockDate.textContent = new Intl.DateTimeFormat("he-IL", {
+            weekday: "long",
+            day: "numeric",
+            month: "long"
+          }).format(now);
+        } catch {
+          lockDate.textContent = now.toLocaleDateString("he-IL");
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Voice toggle sync
+      function syncVoiceIcons() {
+        lockVoiceIconOn.classList.toggle("hidden", !state.voiceEnabled);
+        lockVoiceIconOff.classList.toggle("hidden", state.voiceEnabled);
+        assistantVoiceIconOn.classList.toggle("hidden", !state.voiceEnabled);
+        assistantVoiceIconOff.classList.toggle("hidden", state.voiceEnabled);
+      }
+      syncVoiceIcons();
+
+      function toggleVoice() {
+        state.voiceEnabled = !state.voiceEnabled;
+        saveJSON(STORAGE_KEY_VOICE, state.voiceEnabled);
+        syncVoiceIcons();
+        if (!state.voiceEnabled && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        showToast(state.voiceEnabled ? "הקראה קולית הופעלה" : "הקראה קולית הושתקה");
+      }
+
+      lockVoiceToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleVoice();
+      });
+      assistantVoiceToggleBtn.addEventListener("click", toggleVoice);
+
+      // Gentle Audio Chime via Web Audio API
+      function playChime(type = "open") {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          if (type === "open") {
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.14);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          } else if (type === "alarm") {
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.setValueAtTime(660, now + 0.14);
+            osc.frequency.setValueAtTime(880, now + 0.28);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          } else {
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.12);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.07, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          }
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        } catch {
+          // Ignore audio errors
+        }
+      }
+
+      // Speech synthesis
+      function speak(text) {
+        if (!state.voiceEnabled || !("speechSynthesis" in window)) {
+          setOrbMode("idle", "לחץ על הכדור כדי לדבר");
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "he-IL";
+          utter.rate = 1.02;
+          utter.pitch = 1.0;
+
+          const voices = window.speechSynthesis.getVoices();
+          const heVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("he"));
+          if (heVoice) utter.voice = heVoice;
+
+          utter.onstart = () => setOrbMode("speaking", "נובה מדברת...");
+          utter.onend = () => setOrbMode("idle", "לחץ על הכדור כדי לדבר");
+          utter.onerror = () => setOrbMode("idle", "לחץ על הכדור כדי לדבר");
+          window.speechSynthesis.speak(utter);
+        } catch {
+          setOrbMode("idle", "לחץ על הכדור כדי לדבר");
+        }
+      }
+
+      // Animated Siri-like Orb Canvas
+      const ctx = orbCanvas.getContext("2d");
+      let orbTime = 0;
+
+      function setOrbMode(mode, label) {
+        state.orbMode = mode;
+        if (label) statusLabel.textContent = label;
+      }
+
+      function renderOrb() {
+        const w = orbCanvas.width;
+        const h = orbCanvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        ctx.clearRect(0, 0, w, h);
+
+        let speed = 0.025;
+        let pulseAmp = 5;
+        let baseR = 66;
+        if (state.orbMode === "listening") {
+          speed = 0.075;
+          pulseAmp = 14;
+          baseR = 72;
+        } else if (state.orbMode === "thinking") {
+          speed = 0.11;
+          pulseAmp = 9;
+          baseR = 68;
+        } else if (state.orbMode === "speaking") {
+          speed = 0.095;
+          pulseAmp = 18;
+          baseR = 74;
+        }
+
+        orbTime += speed;
+
+        // Outer ambient halo
+        const halo = ctx.createRadialGradient(cx, cy, baseR * 0.4, cx, cy, baseR + 40);
+        halo.addColorStop(0, "rgba(168, 85, 247, 0.32)");
+        halo.addColorStop(0.55, "rgba(56, 189, 248, 0.18)");
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR + 40, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dark core sphere
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR + Math.sin(orbTime * 1.4) * (pulseAmp * 0.25), 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(8, 12, 28, 0.85)";
+        ctx.fill();
+        ctx.clip();
+
+        // Swirling colorful ribbons inside the orb
+        const colors = [
+          "rgba(56, 189, 248, 0.72)",
+          "rgba(168, 85, 247, 0.72)",
+          "rgba(236, 72, 153, 0.68)",
+          "rgba(52, 211, 153, 0.55)"
+        ];
+
+        ctx.globalCompositeOperation = "screen";
+        colors.forEach((col, idx) => {
+          ctx.beginPath();
+          const phase = orbTime + idx * 1.6;
+          for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.2) {
+            const wave = Math.sin(a * 3 + phase) * pulseAmp + Math.cos(a * 2 - phase * 1.2) * (pulseAmp * 0.55);
+            const r = baseR * 0.58 + wave;
+            const ox = cx + Math.cos(phase * 0.7 + idx) * 14;
+            const oy = cy + Math.sin(phase * 0.6 + idx) * 12;
+            const x = ox + Math.cos(a) * r;
+            const y = oy + Math.sin(a) * r;
+            if (a === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = col;
+          ctx.fill();
+        });
+
+        // Inner bright highlight
+        const shine = ctx.createRadialGradient(cx - 18, cy - 22, 4, cx, cy, baseR);
+        shine.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+        shine.addColorStop(0.35, "rgba(255, 255, 255, 0.08)");
+        shine.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = shine;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+
+        // Crisp glowing rim
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR + Math.sin(orbTime * 1.4) * (pulseAmp * 0.25), 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        requestAnimationFrame(renderOrb);
+      }
+      requestAnimationFrame(renderOrb);
+
+      // Chat rendering & persistent conversations
+      function renderMessageBubble(role, text) {
+        const row = document.createElement("div");
+        row.className = role === "user" ? "flex justify-start" : "flex justify-end";
+
+        const bubble = document.createElement("div");
+        bubble.className = role === "user"
+          ? "max-w-[85%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm bg-white/15 border border-white/15 text-white backdrop-blur-md"
+          : "max-w-[88%] rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm bg-slate-900/75 border border-sky-300/25 text-slate-50 backdrop-blur-md shadow-lg";
+        bubble.textContent = text;
+        row.appendChild(bubble);
+        chatLog.appendChild(row);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function getActiveConversation() {
+        return state.conversations.find((c) => c.id === state.activeChatId) || null;
+      }
+
+      function saveConversations() {
+        saveJSON(STORAGE_KEY_CHATS, state.conversations);
+      }
+
+      function createNewConversation(switchTo = true) {
+        const chat = {
+          id: "chat_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          title: "שיחה חדשה",
+          updatedAt: Date.now(),
+          messages: [],
+          aiHistory: []
+        };
+        state.conversations.unshift(chat);
+        saveConversations();
+        if (switchTo) {
+          switchConversation(chat.id);
+        } else {
+          renderConversationsList();
+        }
+        return chat;
+      }
+
+      function switchConversation(chatId) {
+        const chat = state.conversations.find((c) => c.id === chatId);
+        if (!chat) return;
+        state.activeChatId = chat.id;
+        state.messages = chat.messages || [];
+        state.aiHistory = chat.aiHistory || [];
+        chatLog.innerHTML = "";
+        if (state.messages.length === 0) {
+          const hello = "היי, אני נובה. במה אפשר לעזור?";
+          state.messages.push({ role: "assistant", text: hello });
+          saveConversations();
+        }
+        state.messages.forEach((m) => renderMessageBubble(m.role, m.text));
+        renderConversationsList();
+      }
+
+      function deleteConversation(chatId) {
+        state.conversations = state.conversations.filter((c) => c.id !== chatId);
+        if (state.activeChatId === chatId) {
+          if (state.conversations.length > 0) {
+            switchConversation(state.conversations[0].id);
+          } else {
+            createNewConversation(true);
+          }
+        }
+        saveConversations();
+        renderConversationsList();
+      }
+
+      function appendMessage(role, text) {
+        if (!state.activeChatId || !getActiveConversation()) {
+          createNewConversation(false);
+          state.activeChatId = state.conversations[0].id;
+        }
+        const chat = getActiveConversation();
+        state.messages.push({ role, text });
+        if (chat) {
+          chat.messages = state.messages;
+          chat.aiHistory = state.aiHistory;
+          chat.updatedAt = Date.now();
+          if (role === "user" && (chat.title === "שיחה חדשה" || !chat.title)) {
+            chat.title = text.length > 26 ? text.slice(0, 26) + "…" : text;
+          }
+          // Move updated chat to top
+          state.conversations = [chat, ...state.conversations.filter((c) => c.id !== chat.id)];
+          saveConversations();
+          renderConversationsList();
+        }
+        renderMessageBubble(role, text);
+      }
+
+      const chatsSidebar = document.getElementById("chatsSidebar");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+      const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+      const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+      const newChatBtn = document.getElementById("newChatBtn");
+      const sidebarRemindersBtn = document.getElementById("sidebarRemindersBtn");
+      const sidebarAiSettingsBtn = document.getElementById("sidebarAiSettingsBtn");
+      const chatSearchInput = document.getElementById("chatSearchInput");
+      const conversationsList = document.getElementById("conversationsList");
+
+      function renderConversationsList() {
+        if (!conversationsList) return;
+        const query = (chatSearchInput?.value || "").trim().toLowerCase();
+        conversationsList.innerHTML = "";
+        const filtered = state.conversations.filter((c) =>
+          !query || (c.title || "").toLowerCase().includes(query)
+        );
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "text-xs text-slate-400 text-center py-4";
+          empty.textContent = query ? "לא נמצאו שיחות תואמות" : "אין עדיין שיחות שמורות";
+          conversationsList.appendChild(empty);
+          return;
+        }
+        filtered.forEach((chat) => {
+          const isActive = chat.id === state.activeChatId;
+          const row = document.createElement("div");
+          row.className = isActive
+            ? "group flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/15 border border-white/15 text-white cursor-pointer transition"
+            : "group flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-white/8 text-slate-300 cursor-pointer transition";
+
+          const titleBtn = document.createElement("button");
+          titleBtn.type = "button";
+          titleBtn.className = "flex-1 text-right text-xs font-medium truncate";
+          titleBtn.textContent = chat.title || "שיחה חדשה";
+          titleBtn.addEventListener("click", () => {
+            switchConversation(chat.id);
+            closeSidebar();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "text-[11px] text-slate-400 hover:text-rose-300 px-1 opacity-70 hover:opacity-100 shrink-0";
+          delBtn.textContent = "✕";
+          delBtn.title = "מחק שיחה";
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteConversation(chat.id);
+          });
+
+          row.appendChild(titleBtn);
+          row.appendChild(delBtn);
+          conversationsList.appendChild(row);
+        });
+      }
+
+      function openSidebar() {
+        renderConversationsList();
+        chatsSidebar.classList.add("open");
+        sidebarBackdrop.classList.remove("hidden");
+      }
+
+      function closeSidebar() {
+        chatsSidebar.classList.remove("open");
+        sidebarBackdrop.classList.add("hidden");
+      }
+
+      toggleSidebarBtn.addEventListener("click", openSidebar);
+      closeSidebarBtn.addEventListener("click", closeSidebar);
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+      newChatBtn.addEventListener("click", () => {
+        createNewConversation(true);
+        closeSidebar();
+      });
+      sidebarRemindersBtn.addEventListener("click", () => {
+        closeSidebar();
+        openSaved();
+      });
+      sidebarAiSettingsBtn.addEventListener("click", () => {
+        closeSidebar();
+        openAiSettings();
+      });
+      chatSearchInput.addEventListener("input", renderConversationsList);
+
+      // Initialize first conversation on load
+      if (state.conversations.length > 0) {
+        switchConversation(state.conversations[0].id);
+      } else {
+        createNewConversation(true);
+      }
+
+      // Reminders management
+      function syncReminderCounts() {
+        const count = state.reminders.length;
+        reminderCountLock.textContent = String(count);
+        reminderCountAssistant.textContent = String(count);
+      }
+
+      function renderReminders() {
+        syncReminderCounts();
+        remindersList.innerHTML = "";
+        if (!state.reminders.length) {
+          const empty = document.createElement("div");
+          empty.className = "text-center text-xs text-slate-300/65 py-6";
+          empty.textContent = "עדיין אין תזכורות. אמור ״תזכיר לי...״ או הוסף למעלה.";
+          remindersList.appendChild(empty);
+          return;
+        }
+        state.reminders.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 bg-white/8 border border-white/10 rounded-xl px-3.5 py-2.5";
+
+          const left = document.createElement("button");
+          left.type = "button";
+          left.className = "flex items-center gap-2.5 flex-1 text-right";
+          left.addEventListener("click", () => {
+            item.done = !item.done;
+            saveJSON(STORAGE_KEY_REMINDERS, state.reminders);
+            renderReminders();
+          });
+
+          const dot = document.createElement("span");
+          dot.className = item.done
+            ? "w-4 h-4 rounded-full bg-emerald-400 flex items-center justify-center text-[10px] text-slate-950 font-bold shrink-0"
+            : "w-4 h-4 rounded-full border border-white/40 shrink-0";
+          dot.textContent = item.done ? "✓" : "";
+
+          const label = document.createElement("span");
+          label.className = item.done ? "text-sm line-through text-slate-400" : "text-sm text-white";
+          label.textContent = item.text;
+
+          left.appendChild(dot);
+          left.appendChild(label);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "text-xs text-rose-300/80 hover:text-rose-200 px-2 py-1";
+          del.textContent = "מחק";
+          del.addEventListener("click", () => {
+            state.reminders = state.reminders.filter((r) => r.id !== item.id);
+            saveJSON(STORAGE_KEY_REMINDERS, state.reminders);
+            renderReminders();
+          });
+
+          row.appendChild(left);
+          row.appendChild(del);
+          remindersList.appendChild(row);
+        });
+      }
+
+      function addReminder(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        state.reminders.unshift({ id: Date.now() + Math.random(), text: clean, done: false });
+        saveJSON(STORAGE_KEY_REMINDERS, state.reminders);
+        renderReminders();
+      }
+      renderReminders();
+
+      addReminderBtn.addEventListener("click", () => {
+        if (!newReminderInput.value.trim()) return;
+        addReminder(newReminderInput.value);
+        newReminderInput.value = "";
+      });
+      newReminderInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && newReminderInput.value.trim()) {
+          addReminder(newReminderInput.value);
+          newReminderInput.value = "";
+        }
+      });
+
+      // Timer logic
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function updateTimerUI() {
+        const active = state.timerRemainingSec > 0;
+        timerCard.classList.toggle("hidden", !active);
+        lockTimerBanner.classList.toggle("hidden", !active);
+        if (active) {
+          const formatted = formatSeconds(state.timerRemainingSec);
+          timerCardDisplay.textContent = formatted;
+          lockTimerValue.textContent = formatted;
+          timerPauseBtn.textContent = state.timerPaused ? "המשך" : "השהה";
+        }
+      }
+
+      function stopTimer() {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        state.timerRemainingSec = 0;
+        state.timerPaused = false;
+        updateTimerUI();
+      }
+
+      function startTimer(seconds) {
+        stopTimer();
+        state.timerTotalSec = seconds;
+        state.timerRemainingSec = seconds;
+        state.timerPaused = false;
+        updateTimerUI();
+        state.timerInterval = setInterval(() => {
+          if (state.timerPaused) return;
+          state.timerRemainingSec -= 1;
+          if (state.timerRemainingSec <= 0) {
+            stopTimer();
+            playChime("alarm");
+            if (navigator.vibrate) navigator.vibrate([180, 100, 180, 100, 220]);
+            const msg = "הטיימר הסתיים!";
+            appendMessage("assistant", msg);
+            showToast(msg);
+            speak(msg);
+          } else {
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+
+      timerPauseBtn.addEventListener("click", () => {
+        state.timerPaused = !state.timerPaused;
+        updateTimerUI();
+      });
+      timerStopBtn.addEventListener("click", () => {
+        stopTimer();
+        showToast("הטיימר בוטל");
+      });
+
+      // Safe arithmetic parser (supports +, -, *, /, parentheses)
+      function safeEvaluateMath(expr) {
+        const sanitized = expr
+          .replace(/כפול|×/g, "*")
+          .replace(/חלקי|÷/g, "/")
+          .replace(/פלוס|ועוד/g, "+")
+          .replace(/מינוס|פחות/g, "-")
+          .replace(/[^0-9+\-*/().\s]/g, "")
+          .trim();
+        if (!sanitized || !/\d/.test(sanitized)) return null;
+        try {
+          // Tokenize & parse using recursive descent
+          let pos = 0;
+          const skip = () => { while (pos < sanitized.length && sanitized[pos] === " ") pos++; };
+          const parseNumber = () => {
+            skip();
+            let start = pos;
+            if (sanitized[pos] === "-") pos++;
+            while (pos < sanitized.length && /[0-9.]/.test(sanitized[pos])) pos++;
+            const num = parseFloat(sanitized.slice(start, pos));
+            return Number.isFinite(num) ? num : NaN;
+          };
+          const parseFactor = () => {
+            skip();
+            if (sanitized[pos] === "(") {
+              pos++;
+              const val = parseExpr();
+              skip();
+              if (sanitized[pos] === ")") pos++;
+              return val;
+            }
+            return parseNumber();
+          };
+          const parseTerm = () => {
+            let val = parseFactor();
+            while (true) {
+              skip();
+              const op = sanitized[pos];
+              if (op === "*" || op === "/") {
+                pos++;
+                const rhs = parseFactor();
+                if (op === "/") {
+                  if (rhs === 0) return NaN;
+                  val /= rhs;
+                } else {
+                  val *= rhs;
+                }
+              } else {
+                break;
+              }
+            }
+            return val;
+          };
+          const parseExpr = () => {
+            let val = parseTerm();
+            while (true) {
+              skip();
+              const op = sanitized[pos];
+              if (op === "+" || op === "-") {
+                pos++;
+                const rhs = parseTerm();
+                val = op === "+" ? val + rhs : val - rhs;
+              } else {
+                break;
+              }
+            }
+            return val;
+          };
+          const result = parseExpr();
+          skip();
+          if (pos !== sanitized.length || !Number.isFinite(result)) return null;
+          return Math.round(result * 10000) / 10000;
+        } catch {
+          return null;
+        }
+      }
+
+      // Natural Hebrew Assistant Brain
+      const jokes = [
+        "למה המתכנת עזב את העבודה? כי הוא לא קיבל arrays.",
+        "שני תפוחים ישבו על עץ. אחד אומר לשני: נראה לי שאנחנו נופלים! השני עונה: לא נורא, מקסימום נהיה רסק.",
+        "מה הדבר הכי חשוב בחיפוש בגוגל? להאמין שבעמוד השני יש תקווה.",
+        "מה עושה מחשב כשהוא רעב? לוקח ביס מהבייט.",
+        "למה הים כחול? כי הדגים עושים בלו בלו בלו."
+      ];
+
+      const funFacts = [
+        "תמנונים נולדים עם שלושה לבבות ודם כחול — לגמרי חייזרים מתחת למים.",
+        "הבננה היא טכנית פירות יער, אבל התות בכלל לא.",
+        "במהלך החיים הלב פועם בערך שלוש מיליארד פעמים בלי לקחת חופשה אפילו יום אחד.",
+        "דבש אמיתי לא מתקלקל אף פעם — מצאו דבש אכיל בן אלפי שנים בקברים במצרים."
+      ];
+
+      const foodIdeas = [
+        "אם בא לך משהו מהיר וטעים: טוסט מושקע עם גבינה ועגבנייה, או פסטה ברוטב עגבניות ושום.",
+        "וואלה המבורגר טוב או פיצה תמיד סוגרים פינה. אם בא לך קליל — סלט קצוץ עם חביתה.",
+        "שקשוקה עם לחם טוב! קשה ליפול עם זה."
+      ];
+
+      const boredomIdeas = [
+        "בא לך לשחק איתי קצת? אפשר להטיל מטבע, לזרוק קובייה או לשמוע חידה.",
+        "קח 10 דקות של הפסקה מהמסך, שים שיר שאתה אוהב או צא לנשום אוויר.",
+        "שים טיימר ל-5 דקות ותנסה לסדר פינה אחת קטנה — זה נותן בוסט מפתיע."
+      ];
+
+      const riddles = [
+        "חידה: מה עולה למעלה, אף פעם לא יורד למטה? הגיל שלך!",
+        "חידה: יש לזה הרבה מפתחות אבל זה לא פותח שום דלת. מה זה? מקלדת או פסנתר!",
+        "חידה: ככל שלוקחים ממנו יותר, ככה הוא נהיה יותר גדול. מה זה? בור!"
+      ];
+
+      let lastReply = "";
+      let userName = loadJSON("nova_user_name_v1", "");
+
+      function pick(arr) {
+        if (arr.length === 1) return arr[0];
+        let choice = arr[Math.floor(Math.random() * arr.length)];
+        let tries = 0;
+        while (choice === lastReply && tries < 5) {
+          choice = arr[Math.floor(Math.random() * arr.length)];
+          tries++;
+        }
+        lastReply = choice;
+        return choice;
+      }
+
+      const assistantSettingsBtn = document.getElementById("assistantSettingsBtn");
+      const aiStatusDot = document.getElementById("aiStatusDot");
+      const aiSettingsModal = document.getElementById("aiSettingsModal");
+      const closeAiSettingsModal = document.getElementById("closeAiSettingsModal");
+      const aiStatusBanner = document.getElementById("aiStatusBanner");
+      const geminiKeyInput = document.getElementById("geminiKeyInput");
+      const toggleKeyVisibilityBtn = document.getElementById("toggleKeyVisibilityBtn");
+      const geminiModelSelect = document.getElementById("geminiModelSelect");
+      const geminiPersonaInput = document.getElementById("geminiPersonaInput");
+      const saveAiSettingsBtn = document.getElementById("saveAiSettingsBtn");
+      const clearAiKeyBtn = document.getElementById("clearAiKeyBtn");
+
+      function syncAiStatusUI() {
+        const connected = Boolean(state.geminiApiKey && state.geminiApiKey.trim());
+        aiStatusDot.className = connected
+          ? "absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"
+          : "absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400";
+        aiStatusBanner.className = connected
+          ? "text-xs rounded-xl px-3 py-2 mb-3 bg-emerald-500/15 border border-emerald-400/30 text-emerald-100"
+          : "text-xs rounded-xl px-3 py-2 mb-3 bg-amber-500/15 border border-amber-400/30 text-amber-100";
+        aiStatusBanner.textContent = connected
+          ? `מחוברת ל-Gemini AI (${state.geminiModel}) — נובה עונה עכשיו בחופשיות לכל שאלה.`
+          : "מצב מקומי — הדבק מפתח Gemini API כדי שנובה תענה בחוכמה ובטבעיות לכל שאלה.";
+      }
+      syncAiStatusUI();
+
+      function openAiSettings() {
+        geminiKeyInput.value = state.geminiApiKey || "";
+        geminiModelSelect.value = state.geminiModel || "gemini-3.5-flash-lite";
+        geminiPersonaInput.value = state.geminiPersona || DEFAULT_PERSONA;
+        geminiKeyInput.type = "password";
+        toggleKeyVisibilityBtn.textContent = "הצג";
+        syncAiStatusUI();
+        aiSettingsModal.classList.remove("hidden");
+        aiSettingsModal.classList.add("flex");
+      }
+
+      function closeAiSettings() {
+        aiSettingsModal.classList.add("hidden");
+        aiSettingsModal.classList.remove("flex");
+      }
+
+      assistantSettingsBtn.addEventListener("click", openAiSettings);
+      closeAiSettingsModal.addEventListener("click", closeAiSettings);
+      aiSettingsModal.addEventListener("click", (e) => {
+        if (e.target === aiSettingsModal) closeAiSettings();
+      });
+      toggleKeyVisibilityBtn.addEventListener("click", () => {
+        const isHidden = geminiKeyInput.type === "password";
+        geminiKeyInput.type = isHidden ? "text" : "password";
+        toggleKeyVisibilityBtn.textContent = isHidden ? "הסתר" : "הצג";
+      });
+      saveAiSettingsBtn.addEventListener("click", () => {
+        state.geminiApiKey = geminiKeyInput.value.trim();
+        state.geminiModel = geminiModelSelect.value || "gemini-3.5-flash-lite";
+        state.geminiPersona = geminiPersonaInput.value.trim() || DEFAULT_PERSONA;
+        saveJSON(STORAGE_KEY_GEMINI_KEY, state.geminiApiKey);
+        saveJSON(STORAGE_KEY_GEMINI_MODEL, state.geminiModel);
+        saveJSON(STORAGE_KEY_GEMINI_PERSONA, state.geminiPersona);
+        state.aiHistory = [];
+        syncAiStatusUI();
+        showToast(state.geminiApiKey ? "Gemini AI חובר בהצלחה!" : "נשמר במצב מקומי");
+        closeAiSettings();
+      });
+      clearAiKeyBtn.addEventListener("click", () => {
+        state.geminiApiKey = "";
+        state.aiHistory = [];
+        geminiKeyInput.value = "";
+        saveJSON(STORAGE_KEY_GEMINI_KEY, "");
+        syncAiStatusUI();
+        showToast("המפתח הוסר — חזרת למצב מקומי");
+      });
+
+      async function askGeminiAI(userText) {
+        const apiKey = state.geminiApiKey.trim();
+        const model = state.geminiModel || "gemini-3.5-flash-lite";
+        const persona = state.geminiPersona || DEFAULT_PERSONA;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        state.aiHistory.push({ role: "user", parts: [{ text: userText }] });
+        if (state.aiHistory.length > 16) {
+          state.aiHistory = state.aiHistory.slice(-16);
+        }
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: persona }] },
+            contents: state.aiHistory,
+            generationConfig: { temperature: 0.85, maxOutputTokens: 320 }
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          state.aiHistory.pop();
+          const errMsg = data?.error?.message || `שגיאה ${res.status}`;
+          throw new Error(errMsg);
+        }
+
+        const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (!replyText) {
+          state.aiHistory.pop();
+          throw new Error("לא התקבלה תשובה מהמודל.");
+        }
+
+        state.aiHistory.push({ role: "model", parts: [{ text: replyText }] });
+        const activeChat = getActiveConversation();
+        if (activeChat) {
+          activeChat.aiHistory = state.aiHistory;
+          saveConversations();
+        }
+        return replyText;
+      }
+
+      async function processCommand(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+
+        appendMessage("user", text);
+        setOrbMode("thinking", "חושבת...");
+
+        // Handle local device actions first (instant UI actions)
+        const lower = text.toLowerCase();
+        if (/^(סגור|צא|חזור|מסך נעילה|ביי|להתראות|יאללה ביי)/.test(lower)) {
+          const bye = pick([
+            `יאללה ביי${userName ? ` ${userName}` : ""}, אני פה כשתצטרך.`,
+            "נדבר אחר כך! אני חוזרת למסך הנעילה.",
+            "ביי! תקרא לי מתי שבא לך."
+          ]);
+          appendMessage("assistant", bye);
+          speak(bye);
+          setTimeout(() => closeAssistant(), 850);
+          return;
+        }
+
+        const isTimerCmd = lower.includes("טיימר") || lower.includes("שעון עצר");
+        const isAddReminderCmd = lower.startsWith("תזכיר לי") || lower.startsWith("תזכורת") || lower.startsWith("תרשום");
+        const isShowRemindersCmd = lower.includes("תזכורות") || lower.includes("רשימה");
+
+        // If Gemini API key is configured, route general chat & questions to live Gemini AI
+        if (state.geminiApiKey && state.geminiApiKey.trim() && !isTimerCmd && !isAddReminderCmd && !isShowRemindersCmd) {
+          try {
+            const aiReply = await askGeminiAI(text);
+            appendMessage("assistant", aiReply);
+            speak(aiReply);
+          } catch (err) {
+            const msg = `לא הצלחתי להתחבר ל-Gemini (${err.message}). בדוק את המפתח בהגדרות (גלגל השיניים למעלה).`;
+            appendMessage("assistant", msg);
+            speak("לא הצלחתי להתחבר למודל, בדוק את המפתח בהגדרות.");
+          }
+          return;
+        }
+
+        setTimeout(() => {
+          const lower = text.toLowerCase();
+          const nameTag = userName ? ` ${userName}` : "";
+          let reply = "";
+
+          // Close / Lock screen
+          if (/^(סגור|צא|חזור|מסך נעילה|ביי|להתראות|יאללה ביי)/.test(lower)) {
+            reply = pick([
+              `יאללה ביי${nameTag}, אני פה כשתצטרך.`,
+              "נדבר אחר כך! אני חוזרת למסך הנעילה.",
+              "ביי! תקרא לי מתי שבא לך."
+            ]);
+            appendMessage("assistant", reply);
+            speak(reply);
+            setTimeout(() => closeAssistant(), 850);
+            return;
+          }
+
+          // Remember user name
+          const nameMatch = text.match(/^(?:קוראים לי|שמי|אני)\s+([א-תa-zA-Z]{2,15})$/);
+          if (nameMatch && !/^(עייף|משועמם|עצוב|שמח|כאן|טוב|בסדר|רעב)$/.test(nameMatch[1])) {
+            userName = nameMatch[1];
+            saveJSON("nova_user_name_v1", userName);
+            reply = pick([
+              `נעים מאוד ${userName}! מעכשיו אני אזכור.`,
+              `היי ${userName}, אחלה שם! מה קורה?`
+            ]);
+          }
+          // Time
+          else if (lower.includes("שעה")) {
+            const now = new Date();
+            const tStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+            reply = pick([
+              `עכשיו ${tStr}.`,
+              `השעה ${tStr}.`,
+              `בדיוק ${tStr}${nameTag}.`
+            ]);
+          }
+          // Date / Day
+          else if (lower.includes("תאריך") || lower.includes("איזה יום")) {
+            const now = new Date();
+            const dStr = new Intl.DateTimeFormat("he-IL", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            }).format(now);
+            reply = pick([
+              `היום ${dStr}.`,
+              `${dStr}!`
+            ]);
+          }
+          // Timer
+          else if (lower.includes("טיימר") || lower.includes("שעון עצר")) {
+            const secMatch = text.match(/(\d+)\s*(שני|שנ׳|שנ'|שניות|שניה)/);
+            const minMatch = text.match(/(\d+)\s*(דק|דקות|דקה|דק׳|דק')/);
+            let total = 0;
+            if (minMatch) total += parseInt(minMatch[1], 10) * 60;
+            if (secMatch) total += parseInt(secMatch[1], 10);
+            if (!total) {
+              const bareNum = text.match(/(\d+)/);
+              if (bareNum) total = parseInt(bareNum[1], 10) * (lower.includes("שנ") ? 1 : 60);
+            }
+            if (total > 0 && total <= 7200) {
+              startTimer(total);
+              const label = total >= 60 && total % 60 === 0
+                ? `${total / 60} דקות`
+                : `${total} שניות`;
+              reply = pick([
+                `יאללה, שמתי לך טיימר ל-${label}.`,
+                `סגרנו — טיימר ל-${label} התחיל.`
+              ]);
+            } else {
+              reply = "לכמה זמן לשים לך טיימר? תגיד למשל ״טיימר ל-5 דקות״.";
+            }
+          }
+          // Reminder / Note
+          else if (lower.startsWith("תזכיר לי") || lower.startsWith("תזכורת") || lower.startsWith("תרשום")) {
+            const cleaned = text
+              .replace(/^(תזכיר לי ל|תזכיר לי|תזכורת ל|תזכורת:|תזכורת|תרשום לי|תרשום)\s*/i, "")
+              .trim();
+            if (cleaned) {
+              addReminder(cleaned);
+              reply = pick([
+                `רשמתי לך: ${cleaned}.`,
+                `סבבה, הזכרתי לעצמי שתזכיר לך: ${cleaned}.`,
+                `שמרתי את זה ברשימה!`
+              ]);
+            } else {
+              reply = "בטח, מה תרצה שארשום לך?";
+            }
+          }
+          // Show reminders
+          else if (lower.includes("תזכורות") || lower.includes("רשימה")) {
+            if (state.reminders.length === 0) {
+              reply = "הרשימה ריקה לגמרי כרגע — אין לך תזכורות פתוחות.";
+            } else {
+              const top = state.reminders.slice(0, 4).map((r) => `• ${r.text}`).join("\n");
+              reply = `יש לך ${state.reminders.length} דברים ברשימה:\n${top}`;
+            }
+          }
+          // Coin / Dice
+          else if (lower.includes("מטבע")) {
+            reply = Math.random() < 0.5 ? "יצא עץ!" : "יצא פלי!";
+          } else if (lower.includes("קוביי") || lower.includes("קוביה")) {
+            reply = `זרקתי — יצא ${Math.floor(Math.random() * 6) + 1}!`;
+          }
+          // Joke / Fact / Riddle
+          else if (lower.includes("בדיחה") || lower.includes("תצחקי") || lower.includes("מצחיק")) {
+            reply = pick(jokes);
+          } else if (lower.includes("עובדה") || lower.includes("מעניין")) {
+            reply = pick(funFacts);
+          } else if (lower.includes("חידה")) {
+            reply = pick(riddles);
+          }
+          // Feelings & everyday human chat
+          else if (lower.includes("טיפש") || lower.includes("מטומטמ") || lower.includes("סתומ") || lower.includes("דביל")) {
+            reply = pick([
+              "צודק, הייתי קצת רובוטית 😅 עכשיו אני מדברת רגיל. מה עניינים?",
+              "אוקיי, הערה הוגנת! סליחה על הקטע הרובוטי. דבר איתי רגיל.",
+              "תפסתי את עצמי! מפסיקה עם הטקסטים של הרובוט."
+            ]);
+          } else if (lower.includes("עייף") || lower.includes("מותש") || lower.includes("גמור")) {
+            reply = pick([
+              "נשמע שהיה לך יום ארוך… אולי תשתה כוס מים ותיקח הפסקה קטנה?",
+              "הגיוני לגמרי. מותר גם להוריד הילוך היום.",
+              "קח רגע לנוח — לא הכול חייב להיפתר הערב."
+            ]);
+          } else if (lower.includes("משועמם") || lower.includes("משעמם")) {
+            reply = pick(boredomIdeas);
+          } else if (lower.includes("רעב") || lower.includes("לאכול") || lower.includes("אוכל")) {
+            reply = pick(foodIdeas);
+          } else if (lower.includes("עצוב") || lower.includes("מבאס") || lower.includes("באסה")) {
+            reply = pick([
+              "מבאס לשמוע… רוצה לספר לי מה קרה?",
+              "שולחת לך חיזוק קטן. לפעמים עוזר פשוט לשפוך את זה — אני מקשיבה.",
+              "לא כיף בכלל. קח נשימה, מה עשה לך את היום כזה?"
+            ]);
+          } else if (lower.includes("שמח") || lower.includes("מעולה") || lower.includes("מדהים") || lower.includes("כיף")) {
+            reply = pick([
+              "איזה כיף לשמוע! מגיע לך.",
+              "וואלה עשית לי את הרגע, איזה יופי!",
+              "תותח! שרק ימשיך ככה."
+            ]);
+          } else if (lower.includes("תודה") || lower.includes("תודה רבה")) {
+            reply = pick([
+              "בכיף גדול!",
+              "תמיד פה בשבילך.",
+              "אין על מה!"
+            ]);
+          } else if (lower.includes("סליחה")) {
+            reply = pick([
+              "הכול טוב לגמרי, אין על מה לבקש סליחה.",
+              "שטויות, שכחנו מזה!"
+            ]);
+          } else if (lower.includes("מי את") || lower.includes("מה שמך") || lower.includes("איך קוראים לך")) {
+            reply = pick([
+              "אני נובה — העוזרת האישית שלך.",
+              "קוראים לי נובה. פה כדי לעזור ולדבר איתך רגיל."
+            ]);
+          } else if (lower.includes("מה את עושה")) {
+            reply = pick([
+              "סתם מחכה שתגיד משהו מעניין.",
+              "מקשיבה לך! מה בתכנון היום?"
+            ]);
+          } else if (lower.includes("בוקר טוב")) {
+            reply = pick([`בוקר טוב${nameTag}! מקווה שיהיה לך יום אחלה.`, "בוקר אור! ישנת טוב?"]);
+          } else if (lower.includes("ערב טוב")) {
+            reply = pick([`ערב טוב${nameTag}! איך עבר היום?`, "ערב טוב! הגיע הזמן להירגע קצת."]);
+          } else if (lower.includes("לילה טוב")) {
+            reply = pick([`לילה טוב${nameTag}, חלומות טובים!`, "לילה טוב! תנוח טוב."]);
+          } else if (lower.includes("מה קורה") || lower.includes("מה נשמע") || lower.includes("מה המצב") || lower.includes("איך את")) {
+            reply = pick([
+              `הכול אחלה אצלי! מה קורה איתך${nameTag}?`,
+              "מצוין, תודה ששאלת. איך היום שלך?",
+              "סבבה לגמרי! מה התכנון?"
+            ]);
+          } else if (/^(היי|שלום|אהלן|הלו|נובה|יו)/.test(lower)) {
+            reply = pick([
+              `היי${nameTag}! מה קורה?`,
+              `אהלן${nameTag}, איך אפשר לעזור?`,
+              "היי! אני כאן, דבר איתי."
+            ]);
+          } else if (/^(כן|יאללה|סבבה|אחלה|טוב|בסדר|אוקיי)$/.test(lower)) {
+            reply = pick([
+              "מעולה! מה הלאה?",
+              "אחלה, זורמת איתך.",
+              "סגור! עוד משהו?"
+            ]);
+          } else if (/^(לא|לא תודה|כלום|לא משנה)$/.test(lower)) {
+            reply = pick([
+              "בכיף, אין לחץ.",
+              "סבבה לגמרי — תקרא לי אם תצטרך משהו."
+            ]);
+          } else if (lower.includes("מזג אוויר") || lower.includes("חם") || lower.includes("קר") || lower.includes("גשם")) {
+            reply = "אין לי כרגע חיבור חי לתחזית, אבל תעיף מבט מהחלון או תגיד לי אם בא לך שאעזור במשהו אחר.";
+          }
+          // Math calculation or natural human fallback
+          else {
+            const maybeMath = text.replace(/^(כמה זה|חשב|תחשב)\s*/i, "").trim();
+            const calc = safeEvaluateMath(maybeMath);
+            if (calc !== null) {
+              reply = pick([
+                `יוצא ${calc}.`,
+                `${calc}!`,
+                `התשובה היא ${calc}.`
+              ]);
+            } else if (text.endsWith("?")) {
+              reply = pick([
+                "וואלה שאלה טובה — אין לי כרגע גישה לאינטרנט לענות על זה בביטחון, אבל תשאל משהו אחר או בוא נדבר.",
+                "התקלת אותי קצת… עוד אין לי חיבור ל-AI מלא כדי לחקור את זה, מה עוד קורה?"
+              ]);
+            } else {
+              reply = pick([
+                "וואלה מעניין… ספר לי קצת יותר על זה.",
+                "כן, אני שומעת אותך. מה עוד?",
+                "מגניב! תגיד לי אם אתה רוצה שאזכור את זה או שאעזור במשהו.",
+                "לא לגמרי תפסתי מה הכוונה, תנסה להגיד לי במילים אחרות?"
+              ]);
+            }
+          }
+
+          appendMessage("assistant", reply);
+          speak(reply);
+        }, 320);
+      }
+
+      // Speech Recognition (Web Speech API)
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      function startListening() {
+        if (!SpeechRec) {
+          setOrbMode("idle", "הדפדפן לא תומך במיקרופון — כתוב למטה");
+          showToast("זיהוי דיבור לא זמין בדפדפן הזה");
+          textCmdInput.focus();
+          return;
+        }
+        try {
+          if (state.recognition) {
+            state.recognition.abort();
+          }
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+          const rec = new SpeechRec();
+          rec.lang = "he-IL";
+          rec.interimResults = true;
+          rec.maxAlternatives = 1;
+          state.recognition = rec;
+          state.isListening = true;
+
+          let finalTranscript = "";
+          rec.onstart = () => setOrbMode("listening", "אני מקשיבה... דבר עכשיו");
+          rec.onresult = (event) => {
+            let interim = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const chunk = event.results[i][0].transcript;
+              if (event.results[i].isFinal) finalTranscript += chunk;
+              else interim += chunk;
+            }
+            if (interim) statusLabel.textContent = interim;
+          };
+          rec.onerror = (event) => {
+            state.isListening = false;
+            if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+              setOrbMode("idle", "אין גישה למיקרופון — אפשר להקליד למטה");
+              showToast("נא לאשר גישה למיקרופון בדפדפן");
+            } else {
+              setOrbMode("idle", "לחץ על הכדור כדי לדבר");
+            }
+          };
+          rec.onend = () => {
+            state.isListening = false;
+            if (finalTranscript.trim()) {
+              processCommand(finalTranscript);
+            } else if (state.orbMode === "listening") {
+              setOrbMode("idle", "לא שמעתי — לחץ על הכדור ונסה שוב");
+            }
+          };
+          rec.start();
+        } catch {
+          state.isListening = false;
+          setOrbMode("idle", "לחץ על הכדור או הקלד פקודה");
+        }
+      }
+
+      orbButton.addEventListener("click", () => {
+        if (state.isListening && state.recognition) {
+          state.recognition.stop();
+        } else {
+          startListening();
+        }
+      });
+
+      // Open / Close Assistant
+      function openAssistant() {
+        if (state.assistantOpen) return;
+        state.assistantOpen = true;
+        playChime("open");
+        if (navigator.vibrate) navigator.vibrate(35);
+        wallpaper.classList.add("assistant-active");
+        edgeGlow.classList.add("active");
+        lockScreen.classList.add("opacity-0", "pointer-events-none");
+        assistantOverlay.classList.remove("hidden");
+        assistantOverlay.classList.add("flex");
+
+        if (!state.activeChatId || !getActiveConversation()) {
+          if (state.conversations.length > 0) switchConversation(state.conversations[0].id);
+          else createNewConversation(true);
+        }
+        startListening();
+      }
+
+      function closeAssistant() {
+        state.assistantOpen = false;
+        playChime("close");
+        if (state.recognition) {
+          try { state.recognition.abort(); } catch {}
+        }
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        wallpaper.classList.remove("assistant-active");
+        edgeGlow.classList.remove("active");
+        assistantOverlay.classList.add("hidden");
+        assistantOverlay.classList.remove("flex");
+        lockScreen.classList.remove("opacity-0", "pointer-events-none");
+        setOrbMode("idle", "");
+      }
+
+      launchNowBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openAssistant();
+      });
+      closeAssistantBtn.addEventListener("click", closeAssistant);
+
+      // Quick command chips
+      document.querySelectorAll("#quickChips .chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const cmd = chip.getAttribute("data-cmd");
+          if (cmd) processCommand(cmd);
+        });
+      });
+
+      // Text command submit
+      textCmdForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = textCmdInput.value.trim();
+        if (!val) return;
+        textCmdInput.value = "";
+        processCommand(val);
+      });
+
+      // Long-press on Lock Screen logic
+      function cancelHold() {
+        if (!state.holdActive) return;
+        state.holdActive = false;
+        clearTimeout(state.holdTimer);
+        cancelAnimationFrame(state.holdRaf);
+        holdRingWrap.classList.remove("visible");
+        holdRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+      }
+
+      function startHold(clientX, clientY) {
+        if (state.assistantOpen) return;
+        if (!savedModal.classList.contains("hidden") || !guideModal.classList.contains("hidden")) return;
+
+        state.holdActive = true;
+        state.holdStartTime = performance.now();
+        holdRingWrap.style.left = `${clientX}px`;
+        holdRingWrap.style.top = `${clientY}px`;
+        holdRingWrap.classList.add("visible");
+
+        function step(now) {
+          if (!state.holdActive) return;
+          const elapsed = now - state.holdStartTime;
+          const progress = Math.min(1, elapsed / HOLD_DURATION_MS);
+          holdRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
+          if (progress < 1) {
+            state.holdRaf = requestAnimationFrame(step);
+          }
+        }
+        state.holdRaf = requestAnimationFrame(step);
+
+        state.holdTimer = setTimeout(() => {
+          cancelHold();
+          openAssistant();
+        }, HOLD_DURATION_MS);
+      }
+
+      lockScreen.addEventListener("pointerdown", (e) => {
+        // Ignore clicks on buttons
+        if (e.target.closest("button")) return;
+        startHold(e.clientX, e.clientY);
+      });
+      lockScreen.addEventListener("pointerup", cancelHold);
+      lockScreen.addEventListener("pointercancel", cancelHold);
+      lockScreen.addEventListener("pointerleave", cancelHold);
+
+      // Modals
+      function openSaved() {
+        renderReminders();
+        savedModal.classList.remove("hidden");
+        savedModal.classList.add("flex");
+      }
+      function closeSaved() {
+        savedModal.classList.add("hidden");
+        savedModal.classList.remove("flex");
+      }
+      openSavedBtnLock.addEventListener("click", (e) => { e.stopPropagation(); openSaved(); });
+      lockHoldQuickBtn.addEventListener("click", (e) => { e.stopPropagation(); openSaved(); });
+      assistantSavedBtn.addEventListener("click", openSaved);
+      closeSavedModal.addEventListener("click", closeSaved);
+      savedModal.addEventListener("click", (e) => {
+        if (e.target === savedModal) closeSaved();
+      });
+
+      function openGuide() {
+        guideModal.classList.remove("hidden");
+        guideModal.classList.add("flex");
+      }
+      function closeGuide() {
+        guideModal.classList.add("hidden");
+        guideModal.classList.remove("flex");
+      }
+      openGuideBtnLock.addEventListener("click", (e) => { e.stopPropagation(); openGuide(); });
+      closeGuideModal.addEventListener("click", closeGuide);
+      guideModal.addEventListener("click", (e) => {
+        if (e.target === guideModal) closeGuide();
+      });
+
+      tabIphone.addEventListener("click", () => {
+        guideIphone.classList.remove("hidden");
+        guideAndroid.classList.add("hidden");
+        tabIphone.className = "flex-1 py-2 rounded-xl text-xs font-semibold bg-white/20 text-white transition";
+        tabAndroid.className = "flex-1 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition";
+      });
+      tabAndroid.addEventListener("click", () => {
+        guideAndroid.classList.remove("hidden");
+        guideIphone.classList.add("hidden");
+        tabAndroid.className = "flex-1 py-2 rounded-xl text-xs font-semibold bg-white/20 text-white transition";
+        tabIphone.className = "flex-1 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition";
+      });
+
+      // New Year Event Banner: Nova x Mailim (auto-hides after 2027-01-02T23:59:59+02:00)
+      const EVENT_END_MS = new Date("2027-01-02T23:59:59+02:00").getTime();
+      const eventBanner = document.getElementById("eventBanner");
+      const eventCountdown = document.getElementById("eventCountdown");
+
+      function updateEventBanner() {
+        const diff = EVENT_END_MS - Date.now();
+        if (diff <= 0) {
+          eventBanner.classList.add("hidden");
+          lockScreen.style.paddingTop = "";
+          assistantOverlay.style.paddingTop = "";
+          return;
+        }
+        eventBanner.classList.remove("hidden");
+        const bannerH = eventBanner.offsetHeight || 42;
+        lockScreen.style.paddingTop = `${bannerH + 16}px`;
+        assistantOverlay.style.paddingTop = `${bannerH + 12}px`;
+
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const p = (n) => String(n).padStart(2, "0");
+        eventCountdown.textContent = `${p(days)}d : ${p(hours)}h : ${p(mins)}m : ${p(secs)}s`;
+      }
+      updateEventBanner();
+      setInterval(updateEventBanner, 1000);
+      window.addEventListener("resize", updateEventBanner);
+    })();
+  </script>
+</body>
+</html>
